@@ -12,6 +12,7 @@
 
 [init]
 	defaultBranch = main
+	templateDir = ~/.git-templates
 
 [pull]
 	rebase = true
@@ -89,3 +90,4 @@
 	allowedSignersFile = 
 [bulkworkspaces]
 	xzibit-apps = .
+	xzibit = /Users/JK/_Work/Xzibit/40_Code/Xzibit_Workspace

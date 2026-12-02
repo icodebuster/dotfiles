@@ -1,0 +1,25 @@
+#!/bin/sh
+# Logs every new clone to code-repo-xz.txt as "<url> <folder>".
+# The folder is relative to the list file's folder when the clone is inside it
+# (e.g. "Xzibit-UI" or "Apps/GAS"), otherwise it is the full path.
+# Args from git: $1 = previous HEAD, $2 = new HEAD, $3 = 1 for branch checkout.
+# During a clone the previous HEAD is all zeros, so anything else is ignored.
+
+case "$1" in
+  *[!0]*) exit 0 ;;   # not a fresh clone
+esac
+
+url=$(git remote get-url origin 2>/dev/null) || exit 0
+list="${GIT_BULK_REPO_LIST:-/Users/JK/_Work/Xzibit/40_Code/code-repo-xz.txt}"
+
+dir=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+base=$(cd "$(dirname "$list")" 2>/dev/null && pwd -P) || base=$(dirname "$list")
+case "$dir" in
+  "$base"/*) dir=${dir#"$base"/} ;;
+esac
+
+line="$url $dir"
+
+# Append only if this exact url + folder is not already in the list
+grep -qxF "$line" "$list" 2>/dev/null || printf '%s\n' "$line" >> "$list"
+exit 0

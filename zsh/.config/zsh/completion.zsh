@@ -16,6 +16,12 @@ ngrok() {
   command ngrok "$@"
 }
 
+# Sentry CLI completion
+if [[ -f "$HOME/.local/share/zsh/site-functions/_sentry" ]]; then
+  fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+  autoload -Uz _sentry && compdef _sentry sentry
+fi
+
 # Dart CLI completion
 [[ -f /Users/JK/.dart-cli-completion/zsh-config.zsh ]] && . /Users/JK/.dart-cli-completion/zsh-config.zsh || true
 
